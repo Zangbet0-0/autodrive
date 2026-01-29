@@ -1,0 +1,254 @@
+🎯 PLAN D'ACTION DÉTAILLÉ
+
+═══════════════════════════════════════════════════════════════
+
+⏱️ DURÉE ESTIMÉE: 5 MINUTES
+
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 1: VÉRIFIER PYTHON (30 secondes)
+───────────────────────────────────────────────────────────
+
+Ouvrir un terminal/PowerShell et exécuter:
+  python --version
+
+Vous devriez voir:
+  Python 3.8.x (ou plus)
+
+❌ SI ERREUR:
+  → Installer Python depuis https://www.python.org/
+  → Sélectionner Python 3.8 ou plus
+  → IMPORTANT: Cocher "Add Python to PATH"
+  → Redémarrer l'ordinateur
+  → Réessayer: python --version
+
+✅ SI OK:
+  → Continuer à l'étape 2
+
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 2: DÉMARRER LE SERVEUR (30 secondes)
+───────────────────────────────────────────────────────────
+
+Naviguer au dossier du projet:
+  D:\Desktop\MR\auto-drive\
+
+Double-cliquer sur UN DE CES FICHIERS:
+
+  ✅ Windows (Batch):
+     start_server.bat
+
+  ✅ Windows (PowerShell):
+     start_server.ps1
+
+  ✅ Mac/Linux:
+     start_server.sh
+
+OU exécuter dans le terminal:
+  .\start_server.bat
+
+Le serveur va:
+  1. Vérifier Python ✓
+  2. Créer l'environnement virtuel ✓
+  3. Installer les dépendances ✓
+  4. Créer la base de données ✓
+  5. Créer les dossiers ✓
+  6. Démarrer le serveur ✓
+
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 3: ATTENDRE LE DÉMARRAGE (30 secondes)
+───────────────────────────────────────────────────────────
+
+Vous verrez:
+  ✅ Python trouvé
+  📦 Création de l'environnement virtuel...
+  🔧 Activation de l'environnement virtuel...
+  📥 Installation des dépendances...
+  📁 Création du dossier media/vehicules...
+  
+  ========================================
+    🚀 Démarrage du serveur AutoDrive
+  ========================================
+  
+  📌 Serveur disponible sur: http://localhost:5000
+  📁 Dossier uploads: D:\Desktop\MR\auto-drive\media\vehicules
+  🛑 Appuyez sur Ctrl+C pour arrêter le serveur
+
+╔═══════════════════════════════════════════════════════════════╗
+║  ✅ LE SERVEUR EST MAINTENANT EN COURS D'EXÉCUTION!           ║
+╚═══════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 4: VÉRIFIER QUE TOUT FONCTIONNE (1 minute)
+───────────────────────────────────────────────────────────
+
+Ouvrir un NOUVEAU navigateur:
+  http://localhost:5000/health
+
+Vous devriez voir:
+  {
+    "status": "healthy",
+    "database": "connected",
+    "upload_folder": true
+  }
+
+✅ SI OK:
+  → Félicitations! Le serveur fonctionne!
+  → Continuer à l'étape 5
+
+❌ SI ERREUR:
+  → Vérifier que le serveur tourne (fenêtre du terminal)
+  → Vérifier le port 5000 (pas utilisé par autre app)
+  → Relancer le serveur
+
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 5: CONSULTER LA DOCUMENTATION (2 minutes)
+───────────────────────────────────────────────────────────
+
+Lire les fichiers de documentation DANS CET ORDRE:
+
+1️⃣  00_LISEZ_MOI_EN_PREMIER.md
+    (Lire: 5 minutes)
+    
+2️⃣  DEMARRAGE_SERVEUR.md
+    (Lire: 2 minutes)
+    
+3️⃣  GUIDE_COMPLET_SQLITE.md
+    (Lire: 15 minutes) - Quand vous avez plus de temps
+
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 6: TESTER L'API (OPTIONNEL - 3 minutes)
+───────────────────────────────────────────────────────────
+
+OPTION 1: Navigateur
+  Ouvrir: http://localhost:5000/api/vehicles
+  Vous verrez la liste des véhicules en JSON
+
+OPTION 2: Postman (Recommandé)
+  1. Installer Postman (https://www.postman.com/downloads/)
+  2. Importer: AutoDrive_API.postman_collection.json
+  3. Cliquer sur les endpoints pour les tester
+
+OPTION 3: Console navigateur (F12)
+  Ouvrir la console et exécuter:
+  api.getVehicles().then(d => console.log(d));
+
+═══════════════════════════════════════════════════════════════
+
+✅ VOUS AVEZ TERMINÉ!
+
+Votre serveur AutoDrive fonctionne maintenant!
+
+═══════════════════════════════════════════════════════════════
+
+🔐 IDENTIFIANTS DE TEST POUR EXPLORER
+
+Admin:
+  Username: admin
+  Password: admin123
+
+Client:
+  Email: marie.martin@email.com
+  Password: marie2024
+
+═══════════════════════════════════════════════════════════════
+
+📚 POUR ALLER PLUS LOIN
+
+Intégration Frontend:
+  → Lire: GUIDE_INTEGRATION_FRONTEND.md
+  → Ajouter l'API dans les templates HTML
+  → Tester les uploads de fichiers
+
+Configuration Avancée:
+  → Lire: CONFIGURATION_SQLITE.md
+  → Changer les ports
+  → Augmenter la taille des fichiers
+  → Personnaliser la base de données
+
+═══════════════════════════════════════════════════════════════
+
+❓ QUESTIONS FRÉQUENTES
+
+Q: Comment arrêter le serveur?
+R: Appuyer sur Ctrl+C dans la fenêtre du terminal
+
+Q: Comment relancer le serveur?
+R: Exécuter à nouveau start_server.bat
+
+Q: Où sont mes données?
+R: Dans le fichier: autodrive.db
+
+Q: Où vont les fichiers uploadés?
+R: Dans le dossier: media/vehicules/
+
+Q: Comment déboguer les problèmes?
+R: Regarder les logs dans la fenêtre du serveur
+
+═══════════════════════════════════════════════════════════════
+
+🆘 PROBLÈMES COURANTS
+
+Problème: "Port 5000 déjà utilisé"
+Solution:
+  netstat -ano | findstr :5000
+  taskkill /PID <PID> /F
+
+Problème: "Python non trouvé"
+Solution:
+  Installer Python 3.8+ depuis python.org
+  Cocher "Add Python to PATH"
+  Redémarrer l'ordinateur
+
+Problème: "Module Flask non trouvé"
+Solution:
+  pip install -r requirements.txt --force-reinstall
+
+Problème: "Base de données corrompue"
+Solution:
+  del autodrive.db
+  Relancer le serveur (elle se créera automatiquement)
+
+═══════════════════════════════════════════════════════════════
+
+💡 CONSEILS UTILES
+
+1. Gardez la fenêtre du serveur OUVERTE en permanence
+2. Consultez la documentation au besoin
+3. Testez l'API avec Postman
+4. Vérifiez les logs du serveur en cas de problème
+5. Sauvegardez régulièrement votre base de données (autodrive.db)
+
+═══════════════════════════════════════════════════════════════
+
+✅ C'EST TOUT!
+
+Votre système AutoDrive est maintenant:
+  ✅ Configuré
+  ✅ En cours d'exécution
+  ✅ Prêt à être testé
+  ✅ Documenté
+  ✅ Déployable
+
+═══════════════════════════════════════════════════════════════
+
+📞 BESOIN D'AIDE?
+
+Consultez les fichiers:
+  → 00_LISEZ_MOI_EN_PREMIER.md
+  → DEMARRAGE_SERVEUR.md
+  → GUIDE_COMPLET_SQLITE.md
+  → GUIDE_INTEGRATION_FRONTEND.md
+  → CONFIGURATION_SQLITE.md
+
+═══════════════════════════════════════════════════════════════
+
+🎉 FÉLICITATIONS!
+
+Vous pouvez maintenant utiliser AutoDrive avec SQLite!
+
+Bon développement! 🚀

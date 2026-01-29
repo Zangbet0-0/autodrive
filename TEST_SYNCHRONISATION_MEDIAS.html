@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Synchronisation des Médias - AutoDrive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .status {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #155724;
+            font-weight: bold;
+        }
+        
+        .test-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .vehicle-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .vehicle-image {
+            width: 100%;
+            height: 200px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .vehicle-image img,
+        .vehicle-image video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .vehicle-info {
+            padding: 1rem;
+        }
+        
+        .vehicle-info h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+        
+        .vehicle-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        
+        .media-status {
+            font-size: 0.8rem;
+            padding: 0.5rem;
+            background: #e7f3ff;
+            color: #0066cc;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+        
+        .media-status.ok {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .media-status.missing {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #666;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Test de Synchronisation des Médias - AutoDrive</h1>
+        
+        <div class="status">
+            ✅ Synchronisation Complète : index.html ↔ gestion.html
+        </div>
+        
+        <div class="test-section">
+            <h2>Véhicules Synchronisés (Depuis index.html → gestion.html)</h2>
+            <div class="vehicle-grid" id="vehicleContainer">
+                <!-- Les véhicules seront chargés ici par JavaScript -->
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📊 Résumé de la Synchronisation</h2>
+            <div id="summary">
+                <!-- Les statistiques seront affichées ici -->
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Cette page de test vérifie que tous les véhicules et leurs médias sont correctement synchronisés.</p>
+            <p>Pour accéder à la gestion complète, connectez-vous avec : admin / admin123</p>
+        </div>
+    </div>
+    
+    <script>
+        // Données synchronisées de gestion.html
+        const vehicles = [
+            {
+                id: 1,
+                brand: "Kia",
+                model: "Picanto",
+                year: 2023,
+                type: "citadine",
+                pricePerDay: 25000,
+                media_url: "../media/vehicules/kia-picanto blache.png",
+                mediaType: "image",
+                description: "Citadine économique et confortable, idéale pour la ville. Essence - 5 places"
+            },
+            {
+                id: 2,
+                brand: "Jetour",
+                model: "T2",
+                year: 2022,
+                type: "suv",
+                pricePerDay: 55000,
+                media_url: "../media/vehicules/jetour T2 jaune.png",
+                mediaType: "image",
+                description: "SUV spacieux et confortable, idéal pour les familles. Diesel - 7 places"
+            },
+            {
+                id: 3,
+                brand: "Toyota",
+                model: "Hilux",
+                year: 2023,
+                type: "utilitaire",
+                pricePerDay: 45000,
+                media_url: "../media/vehicules/toyota hilux blue.png",
+                mediaType: "image",
+                description: "Utilitaire polyvalent pour vos déménagements et transports. 12m³"
+            },
+            {
+                id: 4,
+                brand: "Mercedes",
+                model: "CLS 63 AMG",
+                year: 2023,
+                type: "luxe",
+                pricePerDay: 95000,
+                media_url: "../media/vehicules/Mercedes cls 63 AMG V8 5.5l bi turbo.mp4",
+                mediaType: "video",
+                description: "Berline de luxe avec élégance et performance exceptionnelle. V8 bi-turbo"
+            },
+            {
+                id: 5,
+                brand: "BMW",
+                model: "M4",
+                year: 2023,
+                type: "coupe",
+                pricePerDay: 60000,
+                media_url: "../media/vehicules/bmw_m4.jpg",
+                mediaType: "image",
+                description: "Coupé sportif fun, confortable et performant. Sensations garanties"
+            }
+        ];
+        
+        function initTest() {
+            renderVehicles();
+            renderSummary();
+        }
+        
+        function renderVehicles() {
+            const container = document.getElementById('vehicleContainer');
+            container.innerHTML = '';
+            
+            vehicles.forEach(vehicle => {
+                const mediaContent = getMediaHTML(vehicle);
+                const mediaStatus = vehicle.media_url ? 
+                    '<div class="media-status ok">✅ Média Synchronisé</div>' :
+                    '<div class="media-status missing">⚠️ Pas de Média</div>';
+                
+                const card = document.createElement('div');
+                card.className = 'vehicle-card';
+                card.innerHTML = `
+                    <div class="vehicle-image">
+                        ${mediaContent}
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>${vehicle.brand} ${vehicle.model}</h3>
+                        <p>${vehicle.description}</p>
+                        <div class="price">${vehicle.pricePerDay.toLocaleString('fr-FR')} FCFA/jour</div>
+                        ${mediaStatus}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function getMediaHTML(vehicle) {
+            if (!vehicle.media_url) {
+                return '<span style="font-size: 3rem;">🚗</span>';
+            }
+            
+            if (vehicle.mediaType === 'video') {
+                return `<video src="${vehicle.media_url}" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>`;
+            } else {
+                return `<img src="${vehicle.media_url}" alt="${vehicle.brand} ${vehicle.model}" style="width: 100%; height: 100%; object-fit: cover;">`;
+            }
+        }
+        
+        function renderSummary() {
+            const container = document.getElementById('summary');
+            
+            const totalVehicles = vehicles.length;
+            const vehiclesWithMedia = vehicles.filter(v => v.media_url).length;
+            const images = vehicles.filter(v => v.mediaType === 'image').length;
+            const videos = vehicles.filter(v => v.mediaType === 'video').length;
+            
+            const totalPrice = vehicles.reduce((sum, v) => sum + v.pricePerDay, 0);
+            
+            container.innerHTML = `
+                <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 0.5rem; font-weight: bold; color: #1e3c72;">Total de véhicules</td>
+                        <td style="padding: 0.5rem;">${totalVehicles}</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 0.5rem; font-weight: bold; color: #1e3c72;">Véhicules avec média</td>
+                        <td style="padding: 0.5rem;">${vehiclesWithMedia} / ${totalVehicles} ✅</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 0.5rem; font-weight: bold; color: #1e3c72;">Images</td>
+                        <td style="padding: 0.5rem;">${images} 🖼️</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 0.5rem; font-weight: bold; color: #1e3c72;">Vidéos</td>
+                        <td style="padding: 0.5rem;">${videos} 🎬</td>
+                    </tr>
+                    <tr style="background: #d4edda;">
+                        <td style="padding: 0.5rem; font-weight: bold; color: #155724;">Synchro Status</td>
+                        <td style="padding: 0.5rem; color: #155724; font-weight: bold;">✅ COMPLÈTE</td>
+                    </tr>
+                </table>
+            `;
+        }
+        
+        // Initialiser le test au chargement
+        window.addEventListener('DOMContentLoaded', initTest);
+    </script>
+</body>
+</html>

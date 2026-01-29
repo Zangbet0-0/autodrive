@@ -1,0 +1,96 @@
+# 🎯 AIDE RAPIDE - AutoDrive
+
+## ⚡ En 10 Secondes
+
+### Test Admin
+1. Ouvrir `index.html`
+2. Cliquer "Admin" (rouge)
+3. Entrer: `admin` / `admin123`
+4. ✅ Vous êtes sur gestion.html
+
+### Test Client
+1. Ouvrir `index.html`
+2. Cliquer "Se connecter"
+3. Entrer: `marie.martin@email.com` / `marie2024`
+4. ✅ "Mes locations" apparaît
+
+---
+
+## 🔑 Identifiants
+
+### Admin
+```
+👤 admin
+🔐 admin123
+```
+
+### Clients
+```
+📧 marie.martin@email.com / 🔐 marie2024
+📧 john.doe@email.com / 🔐 johndoe2024
+```
+
+---
+
+## 📄 6 Pages
+
+| Page | Type | Accès |
+|------|------|-------|
+| index.html | Public | Accueil |
+| login.html | Public | Se connecter |
+| insription.html | Public | S'inscrire |
+| adminlog.html | Public | Admin |
+| gestion.html | Privé | Après admin |
+| mes-locations.html | Privé | Après client |
+
+---
+
+## 🔐 Sécurité
+
+✅ Vérification session au chargement
+✅ Redirection si pas connecté
+✅ Monitoring admin (30s)
+✅ Déconnexion possible
+✅ localStorage pour session
+
+---
+
+## ❓ FAQ Rapide
+
+**Q: Où accéder à admin?**
+R: Cliquer "Admin" (rouge) sur index.html
+
+**Q: Identifiants admin?**
+R: admin / admin123
+
+**Q: Page gestion.html ne charge pas?**
+R: Connectez-vous d'abord via adminlog.html
+
+**Q: Mes locations disparaît après reload?**
+R: Vous êtes déconnecté. Reconnecter-vous.
+
+**Q: Comment nettoyer?**
+R: localStorage.clear() dans la console
+
+---
+
+## 📞 Fichiers Clés
+
+- `templates/index.html` - Accueil
+- `templates/adminlog.html` - Auth Admin
+- `templates/gestion.html` - Panel Admin
+- `templates/login.html` - Auth Client
+- `templates/mes-locations.html` - Réservations
+
+---
+
+## ✅ Status
+
+**Admin:** ✅ Fonctionnel
+**Client:** ✅ Fonctionnel
+**Navigation:** ✅ Complète
+**Sécurité:** ✅ OK
+
+---
+
+*15 Janvier 2026*

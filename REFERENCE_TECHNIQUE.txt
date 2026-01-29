@@ -1,0 +1,397 @@
+#!/usr/bin/env bash
+# ============================================================================
+# REFERENCE TECHNIQUE - SYNCHRONISATION MEDIAS VEHICULES
+# ============================================================================
+
+# FICHIER MODIFIÉ
+# ============================================================================
+
+FICHIER_PRINCIPAL="d:/Desktop/autre essaie/templates/gestion.html"
+
+
+# STRUCTURE DES DONNÉES
+# ============================================================================
+
+# Objet Vehicle Complète (new structure):
+{
+    id: 1,
+    brand: "Kia",
+    model: "Picanto",
+    year: 2023,
+    type: "citadine",
+    plate: "KP-001-AU",
+    color: "Blanc",
+    fuelType: "essence",
+    transmission: "manuelle",
+    power: 110,
+    seats: 5,
+    doors: 5,
+    mileage: 15000,
+    pricePerDay: 25000,
+    pricePerMonth: 463000,
+    deposit: 500,
+    includedMileage: 100,
+    status: "available",
+    
+    # === CHAMPS NOUVEAUX ===
+    media_url: "../media/vehicules/kia-picanto blache.png",    # URL du fichier
+    mediaType: "image",                                         # Type: "image" ou "video"
+    
+    features: ["GPS", "Climatisation", "Caméra de recul"],
+    description: "Citadine économique et confortable...",
+}
+
+
+# TYPES DE MÉDIA SUPPORTÉS
+# ============================================================================
+
+Images:
+  - .jpg/.jpeg : JPEG compressed image
+  - .png       : PNG with transparency
+  - .gif       : Animated GIF
+  - .webp      : Modern format (smaller)
+
+Vidéos:
+  - .mp4       : MPEG-4 Video (recommended)
+  - .mov       : Apple QuickTime Video
+  - .avi       : Audio Video Interleave
+  - .mkv       : Matroska Video
+
+
+# CHEMINS RELATIFS
+# ============================================================================
+
+Structure des fichiers:
+  d:/Desktop/autre essaie/
+  ├── templates/
+  │   ├── gestion.html        ← Point de référence
+  │   └── index.html
+  └── media/
+      └── vehicules/
+          ├── kia-picanto blache.png
+          └── ... autres fichiers
+
+URL depuis gestion.html:
+  ../media/vehicules/kia-picanto blache.png
+  ^  ^     ^         ^
+  |  |     |         └─ Nom du fichier
+  |  |     └─────────── Dossier
+  |  └───────────────── Dossier parent
+  └──────────────────── Remonter d'un niveau
+
+
+# AFFICHAGE DES MEDIAS
+# ============================================================================
+
+Code généré pour une image:
+  <img src="../media/vehicules/kia-picanto blache.png" 
+       alt="Kia Picanto" 
+       style="width: 100%; height: 100%; object-fit: cover;">
+
+Code généré pour une vidéo:
+  <video src="../media/vehicules/Mercedes cls 63 AMG V8 5.5l bi turbo.mp4"
+         autoplay 
+         loop 
+         muted 
+         playsinline
+         style="width: 100%; height: 100%; object-fit: cover;">
+  </video>
+
+
+# LOGIQUE D'AFFICHAGE DANS createVehicleCard()
+# ============================================================================
+
+1. Vérifier si vehicle.media_url existe
+   if (vehicle.media_url) {
+
+2. Si mediaType === 'video':
+   if (vehicle.mediaType === 'video') {
+       → Afficher <video> tag avec src du média
+
+3. Sinon:
+   } else {
+       → Afficher <img> tag avec src du média
+
+4. Si pas de média:
+   } else {
+       → Afficher emoji: getVehicleIcon(vehicle.type)
+
+
+# AUTO-DÉTECTION DU TYPE
+# ============================================================================
+
+Logique:
+  - Si URL fournie sans type sélectionné
+  - Tester l'extension du fichier
+  - Matcher avec regex:
+    
+    Vidéo: /(mp4|mov|avi|mkv)$/i
+    Image: /(jpg|jpeg|png|gif|webp)$/i
+
+Exemple:
+  mediaUrl = "../media/vehicules/video.mp4"
+  → Correspond à /mp4$/i
+  → mediaType = "video" ✅
+
+
+# JAVASCRIPT - HANDLER DU FORMULAIRE
+# ============================================================================
+
+document.getElementById('addVehicleForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // 1. Récupérer les valeurs
+    let mediaType = document.getElementById('mediaType').value;
+    const mediaUrl = document.getElementById('mediaUrl').value;
+    
+    // 2. Auto-détection si nécessaire
+    if (mediaUrl && !mediaType) {
+        if (mediaUrl.match(/\.(mp4|mov|avi|mkv)$/i)) {
+            mediaType = 'video';
+        } else if (mediaUrl.match(/\.(jpg|jpeg|png|gif|webp)$/i)) {
+            mediaType = 'image';
+        }
+    }
+    
+    // 3. Créer l'objet avec les médias
+    const newVehicle = {
+        // ... autres champs ...
+        media_url: mediaUrl || null,
+        mediaType: mediaType || null,
+    };
+    
+    // 4. Ajouter au tableau
+    vehicles.push(newVehicle);
+    
+    // 5. Recharger l'affichage
+    loadVehicles();
+});
+
+
+# GESTION DES FICHIERS
+# ============================================================================
+
+Ajouter un nouveau fichier média:
+
+1. Placer le fichier dans: /media/vehicules/
+   Exemple: mon_photo.jpg
+
+2. Entrer l'URL dans le formulaire:
+   ../media/vehicules/mon_photo.jpg
+
+3. Laisser "Type de média" sur "Auto-détection"
+
+4. Cliquer "Enregistrer"
+
+
+# AFFICHAGE DYNAMIQUE vs STATIQUE
+# ============================================================================
+
+STATIQUE (dans le HTML ~lignes 778-830):
+  <!-- Sections fixes avec véhicules codés en dur -->
+  <div class="vehicle-card">
+      <img src="../media/vehicules/kia-picanto blache.png">
+      ...
+  </div>
+
+DYNAMIQUE (fonction loadVehicles() + createVehicleCard()):
+  <!-- Générée via JavaScript depuis le tableau vehicles -->
+  vehicles.forEach(vehicle => {
+      createVehicleCard(vehicle);  // Génère le HTML
+  });
+
+
+# STYLES CSS APPLICABLES
+# ============================================================================
+
+Pour les images/vidéos:
+  style="width: 100%; height: 100%; object-fit: cover;"
+  
+  - width/height: 100% de l'espace parent
+  - object-fit: cover → remplir sans distortion
+
+
+# COMMANDES DE DEBUG
+# ============================================================================
+
+# Dans la console du navigateur (F12 → Console):
+
+// Voir tous les véhicules
+console.log(vehicles);
+
+// Voir un véhicule spécifique
+console.log(vehicles[0]);
+
+// Voir l'URL du média du véhicule 1
+console.log(vehicles[0].media_url);
+
+// Vérifier le type du média
+console.log(vehicles[0].mediaType);
+
+// Tester l'auto-détection
+const testUrl = "../media/vehicules/test.mp4";
+console.log(testUrl.match(/\.(mp4|mov)$/i)); // Devrait afficher [".mp4"]
+
+
+# VALIDATION DES DONNÉES
+# ============================================================================
+
+Vérifier un véhicule:
+  ✓ id: Number (unique)
+  ✓ brand: String
+  ✓ model: String
+  ✓ year: Number
+  ✓ type: String (citadine, suv, etc.)
+  ✓ plate: String
+  ✓ media_url: String (chemin relatif) ou null
+  ✓ mediaType: String ("image" ou "video") ou null
+  ✓ pricePerDay: Number (FCFA)
+  ✓ status: String (available, rented, maintenance)
+
+
+# ERREURS COURANTS ET SOLUTIONS
+# ============================================================================
+
+ERREUR: Image n'apparaît pas
+  → Vérifier que le fichier existe dans /media/vehicules/
+  → Vérifier le chemin: ../media/vehicules/mon_fichier.jpg
+  → Ouvrir la console (F12) pour voir les erreurs
+
+ERREUR: Vidéo ne joue pas
+  → Vérifier que c'est un MP4 valide
+  → Vérifier l'URL du fichier
+  → Vérifier dans F12 → Network si le fichier se charge
+
+ERREUR: Auto-détection ne fonctionne pas
+  → Vérifier que l'extension est reconnue (.jpg, .mp4, etc.)
+  → Vérifier les minuscules/majuscules
+  → Choisir manuellement "Image" ou "Vidéo" dans le select
+
+ERREUR: Nouveau véhicule n'apparaît pas
+  → Vérifier que la page est rechargée
+  → Vérifier dans la console: console.log(vehicles)
+  → Vérifier que vehicle.status n'est pas "invisible"
+
+
+# PERFORMANCE
+# ============================================================================
+
+Recommandations:
+
+Images:
+  - Taille max: 500 KB
+  - Résolution: 800x600 minimum
+  - Format: JPG (compression) ou PNG (qualité)
+
+Vidéos:
+  - Taille max: 50 MB (pour chargement rapide)
+  - Durée: 10-30 secondes (boucle autoplay)
+  - Format: MP4 (meilleure compatibilité)
+  - Audio: Muted (pas de son)
+
+Optimisation:
+  - Utiliser TinyPNG.com pour compresser les images
+  - Utiliser FFmpeg pour optimiser les vidéos
+  - Tester le chargement en F12 → Performance
+
+
+# COMPATIBILITÉ NAVIGATEURS
+# ============================================================================
+
+Images <img>:
+  ✅ Chrome/Edge 90+
+  ✅ Firefox 88+
+  ✅ Safari 14+
+  ✅ Mobile browsers
+
+Vidéos <video>:
+  ✅ Chrome/Edge 90+ (MP4 obligatoire)
+  ✅ Firefox 88+ (MP4 obligatoire)
+  ✅ Safari 14+ (MP4 obligatoire)
+  ✅ Mobile browsers (format MP4)
+
+object-fit: cover:
+  ✅ Tous les navigateurs récents
+
+
+# EXEMPLE COMPLET D'AJOUT
+# ============================================================================
+
+Scénario: Ajouter un Audi A4 avec photo
+
+1. Avoir le fichier prêt: audi_a4.jpg
+
+2. Placer dans: d:/Desktop/autre essaie/media/vehicules/audi_a4.jpg
+
+3. Se connecter à gestion.html avec admin/admin123
+
+4. Menu → "➕ Ajouter un Véhicule"
+
+5. Remplir le formulaire:
+   - Marque: Audi
+   - Modèle: A4
+   - Type: berline
+   - Prix/jour: 40000
+   - Autres champs: (remplir selon vos besoins)
+
+6. Dans "Photos et Vidéos":
+   - URL du média: ../media/vehicules/audi_a4.jpg
+   - Type de média: Auto-détection
+
+7. Cliquer: "✅ Enregistrer le véhicule"
+
+8. Résultat: Un nouveau véhicule "Audi A4" avec sa photo s'ajoute à la liste ✅
+
+
+# MIGRATION ET BACKUP
+# ============================================================================
+
+Avant modifications:
+  $ cp gestion.html gestion.html.backup
+
+Pour restaurer:
+  $ cp gestion.html.backup gestion.html
+
+Vérifier les modifications:
+  $ diff gestion.html.backup gestion.html
+  (ou utiliser VS Code Diff)
+
+
+# VERSION CONTROL (GIT)
+# ============================================================================
+
+Si vous utilisez Git:
+
+git add templates/gestion.html
+git add media/vehicules/*
+git commit -m "feat: synchronize vehicle media between index.html and gestion.html"
+git push origin main
+
+Tags:
+git tag v1.2.0 -m "Vehicle media synchronization complete"
+git push origin v1.2.0
+
+
+# REFERENCES
+# ============================================================================
+
+Documentation JavaScript:
+  - MDN: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img
+  - MDN: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video
+  - MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit
+
+Formats Vidéo:
+  - https://caniuse.com/mpeg4
+  - https://www.video-converter.com/ (pour convertir)
+
+Optimisation Images:
+  - https://tinypng.com/ (compression)
+  - https://imagecompressor.com/ (compression alternative)
+
+Optimisation Vidéos:
+  - FFmpeg: https://ffmpeg.org/
+  - Handbrake: https://handbrake.fr/
+
+═══════════════════════════════════════════════════════════════════════════════
+FIN - Pour plus d'infos, consulter les fichiers .md de documentation
+═══════════════════════════════════════════════════════════════════════════════
